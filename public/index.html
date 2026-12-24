@@ -43,6 +43,7 @@
       <nav id="mainNav">
         <button class="nav-item active" data-page="overview"><span>⌂</span> Overview</button>
         <button class="nav-item" data-page="simulator"><span>◈</span> Simulation lab</button>
+        <button class="nav-item" data-page="planner"><span>▤</span> Site feasibility</button>
         <button class="nav-item" data-page="history"><span>↗</span> Saved scenarios</button>
         <button class="nav-item" data-page="method"><span>⌁</span> Method & science</button>
         <button class="nav-item admin-only hidden" data-page="admin"><span>▦</span> Administration</button>
@@ -122,7 +123,8 @@
         </div>
       </section>
 
-      <section class="page" id="page-history">
+      <section class="page" id="page-planner"><div class="intro-row"><div><p class="eyebrow">SITE SCREENING / 02</p><h3>Water & energy feasibility</h3><p>Enter site assumptions. Sample values are illustrative, not local measurements.</p></div></div><form id="plannerForm" class="planner-grid"><label>Available flow (L/s)<input type="number" name="flow" step="any" min="0" required value="20"></label><label>Flow reserved (%)<input type="number" name="reserve" step="any" min="0" required value="30"></label><label>Effective head (m)<input type="number" name="head" step="any" min="0" required value="5"></label><label>Efficiency (%)<input type="number" name="efficiency" step="any" min="0" required value="60"></label><label>Operating hours/day<input type="number" name="hours" step="any" min="0" required value="12"></label><label>Operating days/year<input type="number" name="days" step="any" min="0" required value="300"></label><label>Electricity tariff (₹/kWh)<input type="number" name="tariff" step="any" min="0" required value="8"></label><label>Installation estimate (₹)<input type="number" name="cost" step="any" min="0" required value="25000"></label><label>Grid emissions (kg CO₂/kWh)<input type="number" name="carbon" step="any" min="0" required value="0.7"></label><label>Annual electricity demand (kWh)<input type="number" name="demand" step="any" min="0" required value="1000"></label><label><input type="checkbox" name="vibration"> Water-induced vibration observed</label><label><input type="checkbox" name="salinity"> Fresh/salt water gradient observed</label><button class="btn" type="submit">Analyse site</button></form><div id="plannerOutput" aria-live="polite"></div><button id="plannerExport" class="btn hidden">Download analysis CSV</button></section>
+<section class="page" id="page-history">
         <div class="intro-row"><div><p class="eyebrow">YOUR RESEARCH LOG</p><h3>Saved scenarios</h3><p class="muted">Your analyses are stored on this computer's local application database.</p></div><button class="btn outline" id="refreshHistory">Refresh records ↻</button></div>
         <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Module</th><th>Output</th><th>Created</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty-cell">No saved scenarios yet.</td></tr></tbody></table></div></div>
       </section>

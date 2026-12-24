@@ -13,7 +13,11 @@ const app = express();
 // Render and similar hosts route public traffic to the service on 0.0.0.0.
 app.set("trust proxy", 1);
 const PORT = Number(process.env.PORT || 3000);
-const SESSION_SECRET = process.env.SESSION_SECRET || "development-only-change-this-secret";
+const production = process.env.NODE_ENV === "production" || !!process.env.RENDER;
+const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(48).toString("hex");
+if (production && (!process.env.SESSION_SECRET || SESSION_SECRET.length < 32 || SESSION_SECRET.includes("replace-this"))) throw Error("Set a random SESSION_SECRET of at least 32 characters in Render Environment.");
+const attempts = new Map();
+app.use('/api/auth', (req,res,next)=>{if(req.method!== 'POST') return next(); const now=Date.now(); for(const [k,v] of attempts) if(v.until<now) attempts.delete(k); const key=req.ip; const v=attempts.get(key)||{count:0,until:now+600000}; if(++v.count>30) return res.status(429).json({error:'Too many requests. Try again later.'}); attempts.set(key,v); next();});
 
 app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -23,7 +27,7 @@ app.use(session({
   secret: SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 8 * 60 * 60 * 1000 }
+  cookie: { httpOnly: true, sameSite: "lax", secure: production, maxAge: 8 * 60 * 60 * 1000 }
 }));
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -78,10 +82,11 @@ app.post("/api/auth/register", async (req, res, next) => {
     const password = String(req.body.password || "");
     if (name.length < 2 || name.length > 60) return res.status(400).json({ error: "Enter a name between 2 and 60 characters." });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: "Enter a valid email address." });
-    if (password.length < 8) return res.status(400).json({ error: "Password must contain at least 8 characters." });
+    if (password.length < 8 || password.length > 128) return res.status(400).json({ error: "Password must contain at least 8 characters." });
     if (await store.getUserByEmail(email)) return res.status(409).json({ error: "An account with this email already exists." });
     const user = { id: crypto.randomUUID(), name, email, passwordHash: await hashPassword(password), role: "student", createdAt: new Date().toISOString() };
     await store.addUser(user);
+    await new Promise((resolve,reject)=>req.session.regenerate(e=>e?reject(e):resolve()));
     req.session.userId = user.id;
     res.status(201).json({ user: safeUser(user) });
   } catch (e) { next(e); }
@@ -93,6 +98,7 @@ app.post("/api/auth/login", async (req, res, next) => {
     const password = String(req.body.password || "");
     const user = await store.getUserByEmail(email);
     if (!user || !(await verifyPassword(password, user.passwordHash))) return res.status(401).json({ error: "Email or password is incorrect." });
+    await new Promise((resolve,reject)=>req.session.regenerate(e=>e?reject(e):resolve()));
     req.session.userId = user.id;
     res.json({ user: safeUser(user) });
   } catch (e) { next(e); }
@@ -155,6 +161,7 @@ app.get("/api/admin/simulations", requireAdmin, async (req, res) => {
   res.json({ simulations: await store.listAllSimulations() });
 });
 
+app.post('/api/planner', requireAuth, (req,res)=>{try{res.json(require('./lib/planner').plan(req.body));}catch(e){res.status(400).json({error:e.message});}});
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 app.use((err, req, res, next) => {
