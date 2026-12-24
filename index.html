@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d3b">
+  <title>WATERGRID — Water & Energy Analysis</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="authView" class="auth-shell">
+    <section class="auth-card">
+      <div class="brand-mark">W<span>G</span></div>
+      <p class="eyebrow">WATER & ENERGY ANALYSIS PLATFORM</p>
+      <h1>Understand water.<br><em>Measure its potential.</em></h1>
+      <p class="muted">A practical workspace for exploring water-related energy conversion, recording scenarios and preparing technical summaries.</p>
+      <div class="auth-tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="register">Create account</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" required minlength="8" placeholder="Your password"></label>
+        <button class="btn primary full">Sign in to WATERGRID</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label>Your name<input name="name" required minlength="2" maxlength="60" placeholder="Full name"></label>
+        <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" required minlength="8" placeholder="At least 8 characters"></label>
+        <button class="btn primary full">Create student account</button>
+      </form>
+      <p id="authMessage" class="form-message" role="status"></p>
+      <p class="fine">Simulation software · No live sensors or physical generation are connected.</p>
+    </section>
+    <aside class="auth-aside">
+      <div class="aside-top"><span>WATERGRID / FIELD NOTES</span><span>01 — 03</span></div>
+      <div class="water-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="water-drop">W</div><div class="art-caption">Water resources<br><b>Energy pathways</b></div></div>
+      <div class="aside-bottom"><span>PIEZOELECTRIC</span><span>MICRO-HYDRO</span><span>BLUE ENERGY</span></div>
+    </aside>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">W<span>G</span></div><div><b>WATERGRID</b><small>WATER + ENERGY</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-page="simulator"><span>◈</span> Simulation lab</button>
+        <button class="nav-item" data-page="history"><span>↗</span> Saved scenarios</button>
+        <button class="nav-item" data-page="method"><span>⌁</span> Method & science</button>
+        <button class="nav-item admin-only hidden" data-page="admin"><span>▦</span> Administration</button>
+      </nav>
+      <div class="sidebar-note"><span class="live-dot"></span> LOCAL SOFTWARE MODE<p>Calculations run through your local server. Results are estimates, not sensor readings.</p></div>
+      <div class="profile"><div class="avatar" id="avatar">WG</div><div class="profile-info"><b id="profileName">User</b><small id="profileRole">Student</small></div><button id="logoutBtn" title="Sign out">↗</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><p class="eyebrow">WATERGRID / ANALYSIS STUDIO</p><h2 id="pageTitle">Overview</h2></div><div class="top-meta"><span class="status-pill"><i></i> Backend connected</span><span id="todayDate"></span></div></header>
+      <div id="notice" class="notice hidden" role="status"></div>
+
+      <section class="page active" id="page-overview">
+        <div class="hero-panel">
+          <div><p class="eyebrow light">A WATER-TO-ENERGY STUDY</p><h1>Explore the energy<br>within <em>water systems.</em></h1><p>Model three conversion pathways, understand their assumptions and keep a record of each scenario you investigate.</p><button class="btn cream" data-go="simulator">Open simulation lab <span>↗</span></button></div>
+          <div class="hero-diagram"><div class="diagram-ring"></div><div class="diagram-core">H₂O</div><span class="orbit-label label-one">FLOW</span><span class="orbit-label label-two">PRESSURE</span><span class="orbit-label label-three">SALINITY</span></div>
+        </div>
+        <div class="metric-grid">
+          <article class="metric"><span>Saved scenarios</span><b id="metricScenarios">0</b><small>Your recorded analyses</small></article>
+          <article class="metric"><span>Energy pathways</span><b>03</b><small>Three model types</small></article>
+          <article class="metric"><span>Backend status</span><b class="good">Online</b><small>Local API available</small></article>
+          <article class="metric"><span>Data source</span><b>Manual</b><small>User-entered parameters</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">THE THREE PATHWAYS</p><h3>Choose a water-energy principle</h3></div><button class="text-btn" data-go="method">Read methodology ↗</button></div>
+        <div class="path-grid">
+          <article class="path-card"><div class="path-icon">≈</div><span class="path-index">01 / MECHANICAL</span><h3>Piezoelectric</h3><p>Mechanical stress from movement or vibration can produce electrical charge in suitable materials.</p><button data-module="piezo">Explore model ↗</button></article>
+          <article class="path-card"><div class="path-icon">⌁</div><span class="path-index">02 / HYDRAULIC</span><h3>Micro-hydro</h3><p>Flow and effective head determine hydraulic input; an efficiency estimate gives electrical output.</p><button data-module="hydro">Explore model ↗</button></article>
+          <article class="path-card"><div class="path-icon">⊙</div><span class="path-index">03 / ELECTROCHEMICAL</span><h3>Blue energy</h3><p>A salinity gradient can create a membrane potential, which is one principle behind reverse electrodialysis.</p><button data-module="blue">Explore model ↗</button></article>
+        </div>
+        <div class="callout"><b>How to interpret the results</b><p>Voltage, power and ideal membrane potential are different quantities. Do not rank them as if they were directly comparable. Use each model's assumptions and limitations when discussing results.</p></div>
+      </section>
+
+      <section class="page" id="page-simulator">
+        <div class="intro-row"><div><p class="eyebrow">INTERACTIVE ENGINE</p><h3>Simulation lab</h3><p class="muted">Change inputs, run the server-side model and save the result to your account.</p></div><span class="tag">MODEL OUTPUTS · NOT MEASUREMENTS</span></div>
+        <div class="sim-layout">
+          <div class="panel sim-input">
+            <div class="module-tabs"><button class="module-tab active" data-type="hydro">Micro-hydro</button><button class="module-tab" data-type="piezo">Piezoelectric</button><button class="module-tab" data-type="blue">Blue energy</button></div>
+            <form id="simulationForm">
+              <div id="fields-hydro" class="module-fields">
+                <div class="field-head"><div><span class="eyebrow">02 / HYDRAULIC CONVERSION</span><h3>Micro-hydro model</h3></div><span class="symbol">Q × H</span></div>
+                <label>Water flow rate <span class="unit">litres / second</span><input name="flowLps" type="number" min="0.01" max="1000" step="0.01" value="2" required></label>
+                <label>Effective head <span class="unit">metres</span><input name="headM" type="number" min="0.1" max="500" step="0.1" value="2" required></label>
+                <label>Overall efficiency <span class="unit">percent</span><input name="efficiencyPct" type="number" min="1" max="100" step="1" value="45" required></label>
+                <p class="formula">P = η × ρ × g × Q × H</p>
+              </div>
+              <div id="fields-piezo" class="module-fields hidden">
+                <div class="field-head"><div><span class="eyebrow">01 / MECHANICAL CONVERSION</span><h3>Piezoelectric model</h3></div><span class="symbol">F × √N</span></div>
+                <label>Applied force <span class="unit">newtons</span><input name="forceN" type="number" min="0.1" max="100" step="0.1" value="5" required></label>
+                <label>Vibration frequency <span class="unit">hertz</span><input name="frequencyHz" type="number" min="0.1" max="100" step="0.1" value="2" required></label>
+                <label>Number of elements <span class="unit">count</span><input name="discs" type="number" min="1" max="50" step="1" value="3" required></label>
+                <p class="formula">V ≈ k × F × √N</p>
+              </div>
+              <div id="fields-blue" class="module-fields hidden">
+                <div class="field-head"><div><span class="eyebrow">03 / SALINITY GRADIENT</span><h3>Blue energy model</h3></div><span class="symbol">ln(C₁/C₂)</span></div>
+                <label>Concentrated solution <span class="unit">g/L</span><input name="highGpl" type="number" min="1" max="300" step="0.1" value="35" required></label>
+                <label>Dilute solution <span class="unit">g/L</span><input name="lowGpl" type="number" min="0.1" max="100" step="0.1" value="1" required></label>
+                <label>Temperature <span class="unit">°C</span><input name="tempC" type="number" min="0" max="80" step="0.1" value="25" required></label>
+                <p class="formula">E = (RT / F) × ln(C₁ / C₂)</p>
+              </div>
+              <label class="scenario-label">Scenario name <span class="optional">optional</span><input name="label" maxlength="80" placeholder="e.g. Canal outlet — scenario A"></label>
+              <button class="btn primary full" type="submit">Calculate & save scenario <span>↗</span></button>
+              <p class="fine">The calculation is performed by the backend and saved to the account database.</p>
+            </form>
+          </div>
+          <div class="panel result-panel">
+            <div class="result-top"><span class="eyebrow">LATEST CALCULATION</span><span class="result-state">READY TO RUN</span></div>
+            <div id="emptyResult" class="empty-result"><div class="empty-mark">∿</div><h3>Your result will appear here</h3><p>Choose a model, enter its parameters and calculate a scenario.</p></div>
+            <div id="resultContent" class="hidden">
+              <p class="result-name" id="resultName">Micro-hydro</p>
+              <div class="result-value" id="resultValue">—</div>
+              <div class="result-unit" id="resultUnit">—</div>
+              <div id="resultDetails" class="detail-list"></div>
+              <div class="assumption-box"><b>Model assumptions</b><ul id="resultAssumptions"></ul></div>
+              <button class="btn outline full" id="downloadResult">Download this result (CSV)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="intro-row"><div><p class="eyebrow">YOUR RESEARCH LOG</p><h3>Saved scenarios</h3><p class="muted">Your analyses are stored on this computer's local application database.</p></div><button class="btn outline" id="refreshHistory">Refresh records ↻</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Module</th><th>Output</th><th>Created</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty-cell">No saved scenarios yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-method">
+        <div class="intro-row"><div><p class="eyebrow">TECHNICAL NOTES</p><h3>Method & science</h3><p class="muted">What each model represents, which equation it uses and where its limitations begin.</p></div></div>
+        <div class="method-grid">
+          <article class="panel method-card"><span class="path-index">01 / PIEZOELECTRIC</span><h3>Mechanical stress to charge</h3><p>Piezoelectric materials develop electrical charge when mechanical stress is applied. Water drops, vibration or moving structures may provide the mechanical input in an engineered system.</p><div class="formula">V ≈ 0.12 × F × √N</div><p class="fine">Illustrative sensitivity only. Not a calibrated prediction for a real device. Frequency is recorded as a scenario parameter but does not change the voltage equation.</p></article>
+          <article class="panel method-card"><span class="path-index">02 / MICRO-HYDRO</span><h3>Flow and elevation to power</h3><p>Water's hydraulic power depends on flow rate, head and gravity. An overall efficiency factor estimates the electrical output.</p><div class="formula">P = ηρgQH</div><p class="fine">Q is converted from L/s to m³/s. The daily energy equivalent assumes constant operation for 24 hours. Real sites require flow-duration and environmental assessment.</p></article>
+          <article class="panel method-card"><span class="path-index">03 / BLUE ENERGY</span><h3>Salinity difference to potential</h3><p>Freshwater and seawater have different salt concentrations. Selective membranes can use this gradient to create an electrochemical potential.</p><div class="formula">E = (RT/F) ln(C₁/C₂)</div><p class="fine">Simplified ideal membrane estimate. It is not total RED stack voltage, power or measured output. Real systems need membrane and resistance modelling.</p></article>
+        </div>
+        <div class="callout"><b>Project boundary</b><p>WATERGRID is a software analysis and learning tool. It does not monitor a live water source, purify water, control a pump, connect to sensors or generate electricity. Its value is to help users explore assumptions, compare scenarios carefully and document further investigation.</p></div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="intro-row"><div><p class="eyebrow">SYSTEM MANAGEMENT</p><h3>Administration</h3><p class="muted">Overview of accounts and saved simulation activity.</p></div><button class="btn outline" id="refreshAdmin">Refresh ↻</button></div>
+        <div class="metric-grid admin-metrics"><article class="metric"><span>Registered accounts</span><b id="adminUsers">—</b></article><article class="metric"><span>Student accounts</span><b id="adminStudents">—</b></article><article class="metric"><span>Saved scenarios</span><b id="adminScenarios">—</b></article><article class="metric"><span>Server mode</span><b>Local</b></article></div>
+        <div class="panel table-panel"><h3 class="table-title">Recent activity</h3><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Module</th><th>Output</th><th>Account</th><th>Date</th></tr></thead><tbody id="adminRows"><tr><td colspan="5" class="empty-cell">No activity.</td></tr></tbody></table></div></div>
+      </section>
+      <footer class="app-footer"><span>WATERGRID · WATER + ENERGY ANALYSIS</span><span>SOFTWARE SIMULATION / <span id="year"></span></span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
