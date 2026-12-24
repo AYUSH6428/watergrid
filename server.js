@@ -162,6 +162,14 @@ app.get("/api/admin/simulations", requireAdmin, async (req, res) => {
 });
 
 app.post('/api/planner', requireAuth, (req,res)=>{try{res.json(require('./lib/planner').plan(req.body));}catch(e){res.status(400).json({error:e.message});}});
+// Anonymous browser identifier, not an account or a person identifier.
+const feedbackLimits=new Map();
+function limitFeedback(req,res,next){const now=Date.now();for(const [k,v] of feedbackLimits) if(v.until<now) feedbackLimits.delete(k);const key=req.ip;const v=feedbackLimits.get(key)||{count:0,until:now+600000};if(++v.count>120)return res.status(429).json({error:'Please try later.'});feedbackLimits.set(key,v);next();}
+function validVisitor(id){return typeof id==='string' && /^[a-f0-9-]{36}$/i.test(id);}
+app.post('/api/visit',limitFeedback,async(req,res,next)=>{try{if(!validVisitor(req.body.id))return res.status(400).json({error:'Invalid browser identifier.'});await store.visit(req.body.id);res.json({ok:true});}catch(e){next(e);}});
+app.post('/api/review',limitFeedback,async(req,res,next)=>{try{const {id,rating,comment}=req.body;if(!validVisitor(id)||!Number.isInteger(rating)||rating<1||rating>5||typeof comment!=='string'||comment.length>500)return res.status(400).json({error:'Invalid review.'});if(!await store.review(id,rating,comment.trim()))return res.status(409).json({error:'This browser has already submitted a review.'});res.status(201).json({ok:true});}catch(e){next(e);}});
+app.get('/api/admin/analytics',requireAdmin,(req,res)=>res.json(store.analytics()));
+app.delete('/api/admin/reviews/:id',requireAdmin,async(req,res,next)=>{try{await store.removeReview(req.params.id);res.json({ok:true});}catch(e){next(e);}});
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 app.use((err, req, res, next) => {

@@ -134,6 +134,7 @@ function downloadCSV(items, filename) {
 $("#refreshHistory").addEventListener("click", loadHistory);
 $("#refreshAdmin").addEventListener("click", loadAdmin);
 async function loadAdmin() {
+  if(typeof loadAnalytics === "function") loadAnalytics();
   try {
     const [overview, users] = await Promise.all([api("/api/admin/overview"),api("/api/admin/users")]);
     $("#adminUsers").textContent = overview.users; $("#adminStudents").textContent = overview.activeStudents; $("#adminScenarios").textContent = overview.simulations;

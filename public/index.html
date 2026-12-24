@@ -26,7 +26,7 @@
         <label>Password<input name="password" type="password" required minlength="8" placeholder="At least 8 characters"></label>
         <button class="btn primary full">Create student account</button>
       </form>
-      <p id="authMessage" class="form-message" role="status"></p>
+      <button type="button" class="btn" data-feedback>Rate this website</button><p class="fine">Anonymous browser identifier counts page loads; no analytics IP or email stored. <button type="button" class="text-btn" data-optout>Disable visit tracking</button></p><p id="authMessage" class="form-message" role="status"></p>
       <p class="fine">Simulation software · No live sensors or physical generation are connected.</p>
     </section>
     <aside class="auth-aside">
@@ -47,7 +47,7 @@
         <button class="nav-item" data-page="history"><span>↗</span> Saved scenarios</button>
         <button class="nav-item" data-page="method"><span>⌁</span> Method & science</button>
         <button class="nav-item admin-only hidden" data-page="admin"><span>▦</span> Administration</button>
-      </nav>
+      <button class="nav-item" data-feedback>☆ Rate website</button></nav>
       <div class="sidebar-note"><span class="live-dot"></span> LOCAL SOFTWARE MODE<p>Calculations run through your local server. Results are estimates, not sensor readings.</p></div>
       <div class="profile"><div class="avatar" id="avatar">WG</div><div class="profile-info"><b id="profileName">User</b><small id="profileRole">Student</small></div><button id="logoutBtn" title="Sign out">↗</button></div>
     </aside>
@@ -141,12 +141,12 @@
 
       <section class="page" id="page-admin">
         <div class="intro-row"><div><p class="eyebrow">SYSTEM MANAGEMENT</p><h3>Administration</h3><p class="muted">Overview of accounts and saved simulation activity.</p></div><button class="btn outline" id="refreshAdmin">Refresh ↻</button></div>
-        <div class="metric-grid admin-metrics"><article class="metric"><span>Registered accounts</span><b id="adminUsers">—</b></article><article class="metric"><span>Student accounts</span><b id="adminStudents">—</b></article><article class="metric"><span>Saved scenarios</span><b id="adminScenarios">—</b></article><article class="metric"><span>Server mode</span><b>Local</b></article></div>
-        <div class="panel table-panel"><h3 class="table-title">Recent activity</h3><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Module</th><th>Output</th><th>Account</th><th>Date</th></tr></thead><tbody id="adminRows"><tr><td colspan="5" class="empty-cell">No activity.</td></tr></tbody></table></div></div>
+        <div class="metric-grid admin-metrics"><article class="metric"><span>Registered accounts</span><b id="adminUsers">—</b></article><article class="metric"><span>Student accounts</span><b id="adminStudents">—</b></article><article class="metric"><span>Saved scenarios</span><b id="adminScenarios">—</b></article><article class="metric"><span>Server mode</span><b id="analyticsStorage">—</b></article></div>
+        <div id="analyticsPanel" class="panel"><h3>Website analytics</h3><p class="fine">Actual recorded page loads and estimated distinct browsers, not individual people. UTC dates.</p><div id="analyticsMetrics" class="metric-grid"></div><h3>Daily visits · last 14 days</h3><div id="analyticsDays"></div><h3>Saved scenarios by module</h3><div id="analyticsModules"></div><h3>Reviews</h3><button class="btn" id="analyticsExport">Export analytics CSV</button><div id="analyticsReviews"></div></div><div class="panel table-panel"><h3 class="table-title">Recent activity</h3><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Module</th><th>Output</th><th>Account</th><th>Date</th></tr></thead><tbody id="adminRows"><tr><td colspan="5" class="empty-cell">No activity.</td></tr></tbody></table></div></div>
       </section>
       <footer class="app-footer"><span>WATERGRID · WATER + ENERGY ANALYSIS</span><span>SOFTWARE SIMULATION / <span id="year"></span></span></footer>
     </main>
   </div>
-  <script src="/app.js"></script>
+  <dialog id="feedbackDialog"><form id="feedbackForm"><h2>Rate WATERGRID</h2><p>Anonymous feedback. Please do not include personal information.</p><label>Rating <select name="rating" required><option value="">Choose rating</option><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Fair</option><option value="2">★★ Poor</option><option value="1">★ Very poor</option></select></label><label>Comment (optional)<textarea name="comment" maxlength="500" rows="4"></textarea></label><p id="feedbackStatus" role="status"></p><button class="btn primary">Submit review</button> <button type="button" class="btn" id="closeFeedback">Close</button></form></dialog><script src="/app.js"></script><script src="/analytics.js"></script>
 </body>
 </html>
