@@ -58,7 +58,7 @@ function navigate(page) {
   if (page === "admin" && currentUser?.role !== "admin") return message("Administrator access is required.", true);
   $$(".page").forEach(p => p.classList.toggle("active", p.id === `page-${page}`));
   $$(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.page === page));
-  const titles = {overview:"Overview",planner:"Site feasibility",simulator:"Simulation lab",history:"Saved scenarios",method:"Method & science",admin:"Administration"};
+  const titles = {overview:"Overview",planner:"Site feasibility",rainwater:"Rainwater management",simulator:"Simulation lab",history:"Saved scenarios",method:"Method & science",admin:"Administration"};
   $("#pageTitle").textContent = titles[page] || "Overview";
   if (page === "history") loadHistory();
   if (page === "admin") loadAdmin();

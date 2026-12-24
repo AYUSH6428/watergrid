@@ -161,6 +161,7 @@ app.get("/api/admin/simulations", requireAdmin, async (req, res) => {
   res.json({ simulations: await store.listAllSimulations() });
 });
 
+app.post('/api/rainwater', requireAuth, (req,res)=>{try{res.json(require('./lib/rainwater').analyse(req.body));}catch(e){res.status(400).json({error:e.message});}});
 app.post('/api/planner', requireAuth, (req,res)=>{try{res.json(require('./lib/planner').plan(req.body));}catch(e){res.status(400).json({error:e.message});}});
 // Anonymous browser identifier, not an account or a person identifier.
 const feedbackLimits=new Map();
